@@ -291,8 +291,8 @@ static void changed(void) { s_dirty = 1; s_t = fm1_ms; p_dirty = 1; }
 static const uint32_t INC_C9[12] = {            /* MIDI 120..131 (C9..B9); lower octaves shift right */
     815363807u, 863847862u,915214929u,969636441u, 1027294024u, 1088380105u,
     1153098554u, 1221665363u, 1294309365u, 1371273005u, 1452813141u, 1539201906u};
-static uint32_t ages, rng = 0x2545F491u;
-static uint32_t rnd(void) { rng ^= rng << 13; rng ^= rng >> 17; rng ^= rng << 5; return rng; }
+static uint32_t ages, stab_seed = 0x2545F491u;   /* (libc.c has an rng() of its own, so this one has another name) */
+static uint32_t rnd(void) { stab_seed ^= stab_seed << 13; stab_seed ^= stab_seed >> 17; stab_seed ^= stab_seed << 5; return stab_seed; }
 static int32_t rnd_pm(int32_t range) { return range ? (int32_t)(rnd() % (2u * (uint32_t)range + 1u)) - range : 0; }   /* -range..+range */
 static uint32_t last_root = 255;
 
